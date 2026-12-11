@@ -18,9 +18,9 @@
       # The release job rewrites all three and commits them, so consumers only
       # need `nix flake update ladybird-builds`. Bump by hand if that step failed:
       #   nix store prefetch-file --json --hash-type sha256 <release-zip-url>
-      releaseTag = "2026.48.2";
-      version = "2026.48.2";
-      hash = "sha256-z357QdyKdq6SE4x3cC73agIfjZNArp7yPGh4gwKgfIQ=";
+      releaseTag = "2026.50.1";
+      version = "2026.50.1";
+      hash = "sha256-uAmM1V/y5br2RBBOkgJ0p0C2YA+MMobTevAiDPmY3yQ=";
       # ------------------------------------------------------------------
 
       ladybird = pkgs.stdenvNoCC.mkDerivation {
