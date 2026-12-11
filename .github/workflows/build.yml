@@ -297,7 +297,10 @@ jobs:
     if: ${{ (github.event_name != 'workflow_dispatch' || github.event.inputs.builds != 'macos-only') && needs.resolve.outputs.should_build == 'true' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
-    container: ghcr.io/ladybirdbrowser/ladybird-ci:2026.10.29
+    # Track upstream's Meta/Docker/ci/VERSION for the release being built
+    # (2026.49.0+ uses 2026.12.01): the old 2026.10.29 image lacks
+    # libpipewire-0.3-dev, REQUIRED on Linux since upstream c28b3edabefb.
+    container: ghcr.io/ladybirdbrowser/ladybird-ci:2026.12.01
     strategy:
       fail-fast: false
       matrix:
