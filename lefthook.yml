@@ -21,7 +21,7 @@ commit-msg:
       run: |
         MSG_FILE="{1}"
         if [ -z "$MSG_FILE" ] || [ ! -f "$MSG_FILE" ]; then
-          MSG_FILE=".git/COMMIT_EDITMSG"
+          MSG_FILE="$(git rev-parse --git-path COMMIT_EDITMSG)"
         fi
         if [ -f "$MSG_FILE" ]; then
           MSG=$(cat "$MSG_FILE")
